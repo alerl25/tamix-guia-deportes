@@ -1,0 +1,105 @@
+--- a/libs/shared/sports/src/lib/tv-guide-parse.ts	2026-12-01 22:22:41.683942100 +0100
++++ b/libs/shared/sports/src/lib/tv-guide-parse.ts	2026-12-01 22:22:41.798231900 +0100
+@@ -58,14 +58,42 @@
+         const start = /itemprop="startDate" content="([^"]+)"/.exec(row)?.[1];
+         const startsAt = start ? Date.parse(`${start}Z`) : NaN;
+         if (!home || !away || Number.isNaN(startsAt)) continue;
+-        const channels = [
+-            ...row.matchAll(
+-                /<li[^>]*title="([^"]*)"[^>]*>\s*<a class="internalLinkCanal"/g
+-            ),
+-        ]
++        // Every <li title> of the list: channels without a link (M+ LaLiga...)
++        // carry no <a>, and the old pattern lost them.
++        const channels = [...row.matchAll(/<li[^>]*title="([^"]*)"/g)]
+             .map(([, name]) => decode(name))
+             .filter((name) => name && !NO_TV.test(name));
+         listings.push({ startsAt, home, away, channels });
+     }
+     return listings;
+ }
++
++/** The static `guia.json` of tamix-guia-deportes (version 1), football only. */
++export function parseGuiaJson(text: string): TvListing[] {
++    const doc = JSON.parse(text) as {
++        version?: number;
++        partidos?: {
++            deporte?: string;
++            local?: string;
++            visitante?: string | null;
++            inicio?: string;
++            canales?: string[];
++        }[];
++    };
++    if (doc.version !== 1 || !Array.isArray(doc.partidos)) {
++        throw new Error('Unknown guia.json version');
++    }
++    const listings: TvListing[] = [];
++    for (const p of doc.partidos) {
++        const startsAt = Date.parse(p.inicio ?? '');
++        if (p.deporte !== 'futbol' || !p.local || !p.visitante) continue;
++        if (Number.isNaN(startsAt)) continue;
++        listings.push({
++            startsAt,
++            home: p.local,
++            away: p.visitante,
++            channels: (p.canales ?? []).filter(Boolean),
++        });
++    }
++    return listings;
++}
+--- a/libs/shared/sports/src/lib/tv-guide.client.ts	2026-12-01 22:22:41.681873200 +0100
++++ b/libs/shared/sports/src/lib/tv-guide.client.ts	2026-12-01 22:22:41.801196400 +0100
+@@ -1,6 +1,13 @@
+ import { Injectable } from '@angular/core';
+-import { parseTvGuide, type TvListing } from './tv-guide-parse';
+-
++import {
++    parseGuiaJson,
++    parseTvGuide,
++    type TvListing,
++} from './tv-guide-parse';
++
++/** Static JSON built by tamix-guia-deportes (placeholder until it is published). */
++const GUIA_URL = 'https://TU-USUARIO.github.io/tamix-guia-deportes/guia.json';
++/** Fallback: the front page, read directly. */
+ const URL = 'https://www.futbolenlatv.es/';
+ const TIMEOUT_MS = 12_000;
+ /** The page lists today's games; it changes slowly. */
+@@ -35,7 +42,7 @@
+ 
+     private async load(): Promise<readonly TvListing[]> {
+         try {
+-            const listings = parseTvGuide(await this.request());
++            const listings = await this.fresh();
+             // A page that lists no game at all is a changed layout, not news.
+             if (listings.length === 0) throw new Error('No games listed');
+             this.save({ at: Date.now(), listings });
+@@ -47,13 +54,24 @@
+         }
+     }
+ 
+-    private async request(): Promise<string> {
++    /** The static JSON first; the front page only when the JSON is down or empty. */
++    private async fresh(): Promise<readonly TvListing[]> {
++        try {
++            const listings = parseGuiaJson(await this.request(GUIA_URL, 'application/json'));
++            if (listings.length > 0) return listings;
++        } catch {
++            // Fall through to the front page.
++        }
++        return parseTvGuide(await this.request(URL, 'text/html'));
++    }
++
++    private async request(url: string, accept: string): Promise<string> {
+         const controller = new AbortController();
+         const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
+         try {
+-            const response = await fetch(URL, {
++            const response = await fetch(url, {
+                 signal: controller.signal,
+-                headers: { Accept: 'text/html' },
++                headers: { Accept: accept },
+             });
+             if (!response.ok) {
+                 throw new Error(`TV guide answered ${response.status}`);
