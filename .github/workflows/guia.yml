@@ -1,0 +1,41 @@
+name: guia
+
+# Ejecuta el generador y publica guia.json en GitHub Pages (rama gh-pages).
+# Genera la guía de forma automática.
+on:
+  schedule:
+    - cron: "15 5 * * *"          # a diario, 05:15 UTC
+    - cron: "45 */3 * * *"        # cada 3 h (las cadenas se confirman tarde)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: guia
+  cancel-in-progress: false
+
+jobs:
+  generar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      # Recupera el guia.json anterior para ACUMULAR días (la portada solo da ~14).
+      - name: Recuperar guia.json previo
+        run: |
+          git fetch origin gh-pages --depth=1 || true
+          git show origin/gh-pages:guia.json > guia.json 2>/dev/null || true
+      - run: python -m unittest discover -s tests
+      - run: python generar.py
+      - name: Publicar en gh-pages
+        run: |
+          mkdir -p _site && cp guia.json _site/ && touch _site/.nojekyll
+          cd _site
+          git init -q -b gh-pages
+          git config user.name "guia-bot" && git config user.email "guia-bot@users.noreply.github.com"
+          git add -A && git commit -qm "guia $(date -u +%FT%TZ)"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" gh-pages
