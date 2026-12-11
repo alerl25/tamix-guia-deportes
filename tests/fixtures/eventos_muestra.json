@@ -1,0 +1,94 @@
+[
+ {
+  "deporte": "combate",
+  "competicion": "UFC",
+  "local": "C. Oliveira",
+  "visitante": "D. Lopes",
+  "inicio": "2026-12-13T02:00:00Z",
+  "horaConfirmada": true,
+  "canales": [
+   "HBO MAX"
+  ],
+  "fuente": "futbolenlatv.es",
+  "generadoEn": "2026-12-11T11:10:51Z"
+ },
+ {
+  "deporte": "futbol",
+  "competicion": "UEFA Youth League",
+  "local": "Arsenal",
+  "visitante": "Bournemouth",
+  "inicio": "2026-12-13T14:00:00Z",
+  "horaConfirmada": true,
+  "canales": [
+   "DAZN",
+   "DAZN 1",
+   "DAZN 1 Bar"
+  ],
+  "fuente": "futbolenlatv.es",
+  "generadoEn": "2026-12-11T11:10:51Z"
+ },
+ {
+  "deporte": "futbol",
+  "competicion": "Copa del Rey",
+  "local": "CE Europa",
+  "visitante": "Málaga",
+  "inicio": "2026-12-15T18:00:00Z",
+  "horaConfirmada": true,
+  "canales": [
+   "Movistar+"
+  ],
+  "fuente": "futbolenlatv.es",
+  "generadoEn": "2026-12-11T11:10:51Z"
+ },
+ {
+  "deporte": "futbol",
+  "competicion": "Copa del Rey",
+  "local": "Zamora",
+  "visitante": "Real Betis",
+  "inicio": "2026-12-15T18:00:00Z",
+  "horaConfirmada": true,
+  "canales": [
+   "Movistar+"
+  ],
+  "fuente": "futbolenlatv.es",
+  "generadoEn": "2026-12-11T11:10:51Z"
+ },
+ {
+  "deporte": "futbol",
+  "competicion": "Conference League",
+  "local": "Ajax",
+  "visitante": "Getafe",
+  "inicio": "2026-12-17T20:00:00Z",
+  "horaConfirmada": true,
+  "canales": [
+   "M+ Vamos 2",
+   "M+ Liga de Campeones"
+  ],
+  "fuente": "futbolenlatv.es",
+  "generadoEn": "2026-12-11T11:10:51Z"
+ },
+ {
+  "deporte": "futbol",
+  "competicion": "Conference League",
+  "local": "Atalanta",
+  "visitante": "Mjällby AIF",
+  "inicio": "2026-12-17T20:00:00Z",
+  "horaConfirmada": true,
+  "canales": [],
+  "fuente": "futbolenlatv.es",
+  "generadoEn": "2026-12-11T11:10:51Z"
+ },
+ {
+  "deporte": "futbol",
+  "competicion": "Copa del Rey",
+  "local": "Real Ávila",
+  "visitante": "Real Madrid",
+  "inicio": "2026-12-17T20:00:00Z",
+  "horaConfirmada": true,
+  "canales": [
+   "Movistar Plus+"
+  ],
+  "fuente": "futbolenlatv.es",
+  "generadoEn": "2026-12-11T11:10:51Z"
+ }
+]

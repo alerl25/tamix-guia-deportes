@@ -1,0 +1,706 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<tv generator-info-name="dobleM 11/12/2026 08:47" generator-info-url="t.me/EPG_dobleM">
+	<!-- Extracto real de guiatv_sincolor.xml.gz (EPG dobleM, 11-dic-2026) para las pruebas. -->
+	<channel id="Eurosport 1 HD">
+		<display-name>Eurosport 1</display-name>
+		<display-name>Eurosport 1.TV</display-name>
+		<display-name>Eurosport 1 SD</display-name>
+		<display-name>Eurosport 1 HD</display-name>
+		<display-name>Eurosport 1 FHD</display-name>
+		<display-name>Eurosport 1 UHD</display-name>
+		<display-name>Eurosport 1 720</display-name>
+		<display-name>Eurosport 1 1080</display-name>
+		<icon src="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/Eurosport%201.png" />
+	</channel>
+	<channel id="Eurosport 2">
+		<display-name>Eurosport 2</display-name>
+		<display-name>Eurosport 2.TV</display-name>
+		<display-name>Eurosport 2 SD</display-name>
+		<display-name>Eurosport 2 HD</display-name>
+		<display-name>Eurosport 2 FHD</display-name>
+		<display-name>Eurosport 2 UHD</display-name>
+		<display-name>Eurosport 2 720</display-name>
+		<display-name>Eurosport 2 1080</display-name>
+		<icon src="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/Eurosport%202.png" />
+	</channel>
+	<channel id="DE | DAZN">
+		<display-name>DE | DAZN</display-name>
+		<display-name>DE | DAZN.TV</display-name>
+		<display-name>DE | DAZN SD</display-name>
+		<display-name>DE | DAZN HD</display-name>
+		<display-name>DE | DAZN FHD</display-name>
+		<display-name>DE | DAZN UHD</display-name>
+		<display-name>DE | DAZN 720</display-name>
+		<display-name>DE | DAZN 1080</display-name>
+		<icon src="https://img.tvspielfilm.de/logo/sender/DAZN.png" />
+	</channel>
+	<channel id="M+ LaLiga 2 HD">
+		<display-name>M+ LaLiga 2</display-name>
+		<display-name>M+ LaLiga 2.TV</display-name>
+		<display-name>M+ LaLiga 2 SD</display-name>
+		<display-name>M+ LaLiga 2 HD</display-name>
+		<display-name>M+ LaLiga 2 FHD</display-name>
+		<display-name>M+ LaLiga 2 UHD</display-name>
+		<display-name>M+ LaLiga 2 720</display-name>
+		<display-name>M+ LaLiga 2 1080</display-name>
+		<icon src="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/M%2B%20LaLiga%202.png" />
+	</channel>
+	<channel id="M+ LaLiga HD">
+		<display-name>M+ LaLiga</display-name>
+		<display-name>M+ LaLiga.TV</display-name>
+		<display-name>M+ LaLiga SD</display-name>
+		<display-name>M+ LaLiga HD</display-name>
+		<display-name>M+ LaLiga FHD</display-name>
+		<display-name>M+ LaLiga UHD</display-name>
+		<display-name>M+ LaLiga 720</display-name>
+		<display-name>M+ LaLiga 1080</display-name>
+		<icon src="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/M%2B%20LaLiga.png" />
+	</channel>
+	<channel id="Movistar Plus HD">
+		<display-name>Movistar Plus</display-name>
+		<display-name>Movistar Plus.TV</display-name>
+		<display-name>Movistar Plus SD</display-name>
+		<display-name>Movistar Plus HD</display-name>
+		<display-name>Movistar Plus FHD</display-name>
+		<display-name>Movistar Plus UHD</display-name>
+		<display-name>Movistar Plus 720</display-name>
+		<display-name>Movistar Plus 1080</display-name>
+		<icon src="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/Movistar%20Plus.png" />
+	</channel>
+	<channel id="M+ Liga de Campeones 2 HD">
+		<display-name>M+ Liga de Campeones 2</display-name>
+		<display-name>M+ Liga de Campeones 2.TV</display-name>
+		<display-name>M+ Liga de Campeones 2 SD</display-name>
+		<display-name>M+ Liga de Campeones 2 HD</display-name>
+		<display-name>M+ Liga de Campeones 2 FHD</display-name>
+		<display-name>M+ Liga de Campeones 2 UHD</display-name>
+		<display-name>M+ Liga de Campeones 2 720</display-name>
+		<display-name>M+ Liga de Campeones 2 1080</display-name>
+		<icon src="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/M%2B%20Liga%20de%20Campeones%202.png" />
+	</channel>
+	<channel id="M+ Liga de Campeones 4">
+		<display-name>M+ Liga de Campeones 4</display-name>
+		<display-name>M+ Liga de Campeones 4.TV</display-name>
+		<display-name>M+ Liga de Campeones 4 SD</display-name>
+		<display-name>M+ Liga de Campeones 4 HD</display-name>
+		<display-name>M+ Liga de Campeones 4 FHD</display-name>
+		<display-name>M+ Liga de Campeones 4 UHD</display-name>
+		<display-name>M+ Liga de Campeones 4 720</display-name>
+		<display-name>M+ Liga de Campeones 4 1080</display-name>
+		<icon src="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/M%2B%20Liga%20de%20Campeones%204.png" />
+	</channel>
+	<channel id="M+ Vamos 2">
+		<display-name>M+ Vamos 2</display-name>
+		<display-name>M+ Vamos 2.TV</display-name>
+		<display-name>M+ Vamos 2 SD</display-name>
+		<display-name>M+ Vamos 2 HD</display-name>
+		<display-name>M+ Vamos 2 FHD</display-name>
+		<display-name>M+ Vamos 2 UHD</display-name>
+		<display-name>M+ Vamos 2 720</display-name>
+		<display-name>M+ Vamos 2 1080</display-name>
+		<icon src="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/M%2B%20Vamos%202.png" />
+	</channel>
+	<channel id="M+ Liga de Campeones HD">
+		<display-name>M+ Liga de Campeones</display-name>
+		<display-name>M+ Liga de Campeones.TV</display-name>
+		<display-name>M+ Liga de Campeones SD</display-name>
+		<display-name>M+ Liga de Campeones HD</display-name>
+		<display-name>M+ Liga de Campeones FHD</display-name>
+		<display-name>M+ Liga de Campeones UHD</display-name>
+		<display-name>M+ Liga de Campeones 720</display-name>
+		<display-name>M+ Liga de Campeones 1080</display-name>
+		<icon src="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/M%2B%20Liga%20de%20Campeones.png" />
+	</channel>
+	<channel id="LaLiga TV BAR 3">
+		<display-name>LaLiga TV BAR 3</display-name>
+		<display-name>LaLiga TV BAR 3.TV</display-name>
+		<display-name>LaLiga TV BAR 3 SD</display-name>
+		<display-name>LaLiga TV BAR 3 HD</display-name>
+		<display-name>LaLiga TV BAR 3 FHD</display-name>
+		<display-name>LaLiga TV BAR 3 UHD</display-name>
+		<display-name>LaLiga TV BAR 3 720</display-name>
+		<display-name>LaLiga TV BAR 3 1080</display-name>
+		<icon src="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/LaLiga%20TV%20BAR%203.png" />
+	</channel>
+	<channel id="DAZN 1 HD">
+		<display-name>DAZN 1</display-name>
+		<display-name>DAZN 1.TV</display-name>
+		<display-name>DAZN 1 SD</display-name>
+		<display-name>DAZN 1 HD</display-name>
+		<display-name>DAZN 1 FHD</display-name>
+		<display-name>DAZN 1 UHD</display-name>
+		<display-name>DAZN 1 720</display-name>
+		<display-name>DAZN 1 1080</display-name>
+		<icon src="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/DAZN%201.png" />
+	</channel>
+	<channel id="Teledeporte">
+		<display-name>Teledeporte</display-name>
+		<display-name>Teledeporte.TV</display-name>
+		<display-name>Teledeporte SD</display-name>
+		<display-name>Teledeporte HD</display-name>
+		<display-name>Teledeporte FHD</display-name>
+		<display-name>Teledeporte UHD</display-name>
+		<display-name>Teledeporte 720</display-name>
+		<display-name>Teledeporte 1080</display-name>
+		<icon src="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/Teledeporte.png" />
+	</channel>
+	<programme start="20261217191100 +0100" stop="20261217200000 +0100" channel="Movistar Plus HD">
+    <title>El Gordo de Villamanín: El día gordo</title>
+    <sub-title>2026 | ⑦</sub-title>
+    <desc>(Documentales,Actualidad) La primavera llega a Villamanín y comienza el cobro del premio. Mientras persiste el miedo a una denuncia, la comisión debe decidir si organizará las fiestas. Si todo sale bien, cumplirán su promesa y traer a Carolina Durante a tocar en el pueblo.
+· Dirección: Paula Palacios.</desc>
+    <category>Documentales, Actualidad</category>
+		<rating system="ES">
+			<value>7</value>
+		</rating>
+	</programme>
+	<programme start="20261217200000 +0100" stop="20261217203000 +0100" channel="Movistar Plus HD">
+    <title>DIRECTO Dieciseisavos T26/27 · El fútbol de todos</title>
+    <sub-title>TP</sub-title>
+    <desc>(Deportes,Programa deportes) El fútbol de todos (26/27): Dieciseisavos -.</desc>
+    <category>Deportes, Programa deportes</category>
+		<rating system="ES">
+			<value>TP</value>
+		</rating>
+	</programme>
+	<programme start="20261217203000 +0100" stop="20261217205000 +0100" channel="Movistar Plus HD">
+    <title>DIRECTO Real Ávila - Real Madrid T26/27 · Previa Copa del Rey</title>
+    <sub-title>2026 | TP</sub-title>
+    <desc>(Deportes,Programa deportes) Toda la información previa a los partidos que se van a disputar en la Copa del Rey. Noticias, estadísticas, análisis y los datos necesarios para disfrutar más de los encuentros.
+· País: España</desc>
+    <category>Deportes, Programa deportes</category>
+		<rating system="ES">
+			<value>TP</value>
+		</rating>
+	</programme>
+	<programme start="20261217205000 +0100" stop="20261217230000 +0100" channel="Movistar Plus HD">
+    <title>DIRECTO Dieciseisavos: Real Ávila - Real Madrid T26/27 · Copa del Rey Mapfre</title>
+    <sub-title>2026 | TP | ★10.0/10</sub-title>
+    <desc>(Deportes,Fútbol) La Copa del Rey es el torneo con más historia del fútbol español.
+· País: España</desc>
+    <category>Deportes, Fútbol</category>
+		<rating system="ES">
+			<value>TP</value>
+		</rating>
+		<star-rating system="ES">
+			<value>10.0/10</value>
+		</star-rating>
+	</programme>
+	<programme start="20261217230000 +0100" stop="20261218000000 +0100" channel="Movistar Plus HD">
+    <title>T26/27 E2 · Post Copa del Rey</title>
+    <sub-title>2026 | TP</sub-title>
+    <desc>(Deportes,Programa deportes) Tras la disputa de los encuentros, es tiempo para el análisis. Este espacio desmenuza los partidos con las mejores imágenes, intenta esclarecer las polémicas y da la palabra a los que han sido los protagonistas sobre el césped.
+· País: España</desc>
+    <category>Deportes, Programa deportes</category>
+		<rating system="ES">
+			<value>TP</value>
+		</rating>
+	</programme>
+	<programme start="20261217020000 +0100" stop="20261217040000 +0100" channel="M+ LaLiga HD">
+    <title>Dieciseisavos: Zamora - Real Betis T26/27 · Copa del Rey Mapfre</title>
+    <sub-title>2026 | TP</sub-title>
+    <desc>(Deportes,Fútbol) La Copa del Rey es el torneo con más historia del fútbol español.
+· País: España</desc>
+    <category>Deportes, Fútbol</category>
+		<rating system="ES">
+			<value>TP</value>
+		</rating>
+	</programme>
+	<programme start="20261217040000 +0100" stop="20261217045500 +0100" channel="M+ LaLiga HD">
+    <title>Universo Valdano T5 · Mauricio Pochettino</title>
+    <sub-title>2022 | TP | ★6.0/10</sub-title>
+    <desc>(Deportes,Programa deportes) Una mirada futbolística con los ojos de Jorge Valdano. El argentino es una de las voces más autorizadas y respetadas del mundo del balompié. En este espacio, conversa con personajes que ya son historia de este deporte.
+· País: España
+· Presenta: Jorge Valdano.
+· Productora: Mediapro.</desc>
+    <category>Deportes, Programa deportes</category>
+		<rating system="ES">
+			<value>TP</value>
+		</rating>
+		<star-rating system="ES">
+			<value>6.0/10</value>
+		</star-rating>
+	</programme>
+	<programme start="20261215185000 +0100" stop="20261215210000 +0100" channel="M+ LaLiga 2 HD">
+    <title>DIRECTO Dieciseisavos: Zamora - Real Betis T26/27 · Copa del Rey Mapfre</title>
+    <sub-title>2026 | TP</sub-title>
+    <desc>(Deportes,Fútbol) La Copa del Rey es el torneo con más historia del fútbol español.
+· País: España</desc>
+    <category>Deportes, Fútbol</category>
+		<rating system="ES">
+			<value>TP</value>
+		</rating>
+	</programme>
+	<programme start="20261215210000 +0100" stop="20261216040000 +0100" channel="M+ LaLiga 2 HD">
+    <title>M+ LALIGA 2</title>
+    <sub-title>TP | ★6.0/10</sub-title>
+    <desc>(Deportes,Fútbol) M+ LALIGA 2 -.</desc>
+    <category>Deportes, Fútbol</category>
+		<rating system="ES">
+			<value>TP</value>
+		</rating>
+		<star-rating system="ES">
+			<value>6.0/10</value>
+		</star-rating>
+	</programme>
+	<programme start="20261217183000 +0100" stop="20261217190000 +0100" channel="M+ Liga de Campeones HD">
+    <title>Magazine Champions League T26/27 E15</title>
+    <sub-title>2026 | TP</sub-title>
+    <desc>(Deportes,Programa deportes) Magacín que repasa toda la actualidad de la Champions League, la máxima competición del fútbol europeo. El programa ofrece entrevistas, reportajes y resúmenes de los partidos que se disputan durante el torneo.
+· País: España</desc>
+    <category>Deportes, Programa deportes</category>
+		<rating system="ES">
+			<value>TP</value>
+		</rating>
+	</programme>
+	<programme start="20261217190000 +0100" stop="20261217205300 +0100" channel="M+ Liga de Campeones HD">
+    <title>Magazine Europa League T26/27 E6</title>
+    <sub-title>2026 | TP | ★6.0/10</sub-title>
+    <desc>(Deportes,Programa deportes) La Europa League es la sucesora de la Copa UEFA. Se trata de una competición con doble premio, ya que, además de la gloria, da una plaza al ganador para la Champions. Este espacio analiza todo lo que ocurre alrededor del torneo.
+· País: España</desc>
+    <category>Deportes, Programa deportes</category>
+		<rating system="ES">
+			<value>TP</value>
+		</rating>
+		<star-rating system="ES">
+			<value>6.0/10</value>
+		</star-rating>
+	</programme>
+	<programme start="20261217205300 +0100" stop="20261217230000 +0100" channel="M+ Liga de Campeones HD">
+    <title>UEFA Conference League</title>
+    <sub-title>2026 | TP | ★5.8/10</sub-title>
+    <desc>(Deportes,Fútbol) Poco a poco, la Conference League se va consolidando como una competición a seguir. El tercer torneo de la UEFA aglutina a 36 equipos en su fase liga, al igual que el resto de competiciones UEFA. El Chelsea es el actual campeón.
+· País: Países Bajos</desc>
+    <category>Deportes, Fútbol</category>
+		<rating system="ES">
+			<value>TP</value>
+		</rating>
+		<star-rating system="ES">
+			<value>5.8/10</value>
+		</star-rating>
+	</programme>
+	<programme start="20261217230000 +0100" stop="20261218000000 +0100" channel="M+ Liga de Campeones HD">
+    <title>Movistar Liga de Campeones</title>
+    <desc>Programa por determinar...</desc>
+	</programme>
+	<programme start="20261215185000 +0100" stop="20261215210000 +0100" channel="M+ Liga de Campeones 2 HD">
+    <title>DIRECTO Dieciseisavos: Europa - Málaga T26/27 · Copa del Rey Mapfre</title>
+    <sub-title>2026 | TP</sub-title>
+    <desc>(Deportes,Fútbol) La Copa del Rey es el torneo con más historia del fútbol español.
+· País: España</desc>
+    <category>Deportes, Fútbol</category>
+		<rating system="ES">
+			<value>TP</value>
+		</rating>
+	</programme>
+	<programme start="20261215210000 +0100" stop="20261216040000 +0100" channel="M+ Liga de Campeones 2 HD">
+    <title>M+ Liga de Campeones 2</title>
+    <sub-title>TP | ★6.2/10</sub-title>
+    <desc>(Deportes,Fútbol) M+ Liga de Campeones 2 -.</desc>
+    <category>Deportes, Fútbol</category>
+		<rating system="ES">
+			<value>TP</value>
+		</rating>
+		<star-rating system="ES">
+			<value>6.2/10</value>
+		</star-rating>
+	</programme>
+	<programme start="20261213100000 +0100" stop="20261213115000 +0100" channel="DAZN 1 HD">
+    <title>Disfruta de DAZN en Movistar Plus</title>
+    <desc>Programa por determinar...</desc>
+	</programme>
+	<programme start="20261213115000 +0100" stop="20261213140500 +0100" channel="DAZN 1 HD">
+    <title>DIRECTO Jornada 14: Real Sociedad - Atlético de Madrid T26/27 · Liga F</title>
+    <sub-title>2026 | TP | ★6.0/10</sub-title>
+    <desc>(Deportes,Fútbol) La Liga F es la máxima categoría femenina de este deporte.
+· País: España</desc>
+    <category>Deportes, Fútbol</category>
+		<rating system="ES">
+			<value>TP</value>
+		</rating>
+		<star-rating system="ES">
+			<value>6.0/10</value>
+		</star-rating>
+	</programme>
+	<programme start="20261213140500 +0100" stop="20261213142000 +0100" channel="DAZN 1 HD">
+    <title>Revelado - Julián Álvarez</title>
+    <sub-title>2025 | TP | ★6.0/10</sub-title>
+    <desc>(Deportes,Programa deportes) El jugador argentino ha aterrizado de pie en el Atlético de Madrid y se ha convertido en una pieza clave.
+· País: España</desc>
+    <category>Deportes, Programa deportes</category>
+		<rating system="ES">
+			<value>TP</value>
+		</rating>
+		<star-rating system="ES">
+			<value>6.0/10</value>
+		</star-rating>
+	</programme>
+	<programme start="20261213142000 +0100" stop="20261213145000 +0100" channel="DAZN 1 HD">
+    <title>Premier Corner by Guiness 0,0 · Mikel Arteta</title>
+    <sub-title>2026 | TP | ★6.2/10</sub-title>
+    <desc>(Deportes,Programa deportes) Entrevista a Mikel Arteta, técnico del Arsenal que ha vuelto a ilusionar a la afición 'gunner' y promete hacer grandes cosas en el conjunto del norte de Londres.
+· País: España</desc>
+    <category>Deportes, Programa deportes</category>
+		<rating system="ES">
+			<value>TP</value>
+		</rating>
+		<star-rating system="ES">
+			<value>6.2/10</value>
+		</star-rating>
+	</programme>
+	<programme start="20261213145000 +0100" stop="20261213172000 +0100" channel="DAZN 1 HD">
+    <title>DIRECTO Jornada 15: Arsenal - Bournemouth T26/27 · Premier League</title>
+    <sub-title>2026 | TP</sub-title>
+    <desc>(Deportes,Fútbol) El torneo doméstico de clubes más visto del planeta destaca por su alta competitividad, ritmo físico intenso y estrellas mundiales sobre el césped. El Arsenal es el defensor de la corona.
+· País: Reino Unido</desc>
+    <category>Deportes, Fútbol</category>
+		<rating system="ES">
+			<value>TP</value>
+		</rating>
+	</programme>
+	<programme start="20261213172000 +0100" stop="20261213195000 +0100" channel="DAZN 1 HD">
+    <title>DIRECTO Jornada 15: Coventry City - Aston Villa T26/27 · Premier League</title>
+    <sub-title>2026 | TP</sub-title>
+    <desc>(Deportes,Fútbol) El torneo doméstico de clubes más visto del planeta destaca por su alta competitividad, ritmo físico intenso y estrellas mundiales sobre el césped. El Arsenal es el defensor de la corona.
+· País: Reino Unido</desc>
+    <category>Deportes, Fútbol</category>
+		<rating system="ES">
+			<value>TP</value>
+		</rating>
+	</programme>
+	<programme start="20261212230000 +0100" stop="20261212233000 +0100" channel="Eurosport 1 HD">
+    <title>DIRECTO Semifinales T26/27 · Shoot Out de snooker</title>
+    <sub-title>2026 | TP | ★6.0/10</sub-title>
+    <desc>(Deportes,Snooker) El Blackpool Tower Circus acoge el Shoot Out de snooker del 9 al 12 de diciembre. Este torneo cuenta con un formato mucho más ágil, con partidos a un solo 'frame' y reloj de tiro de 15 segundos. Alfie Burden defiende el título.
+· País: Reino Unido</desc>
+    <category>Deportes, Snooker</category>
+		<rating system="ES">
+			<value>TP</value>
+		</rating>
+		<star-rating system="ES">
+			<value>6.0/10</value>
+		</star-rating>
+	</programme>
+	<programme start="20261212233000 +0100" stop="20261213000000 +0100" channel="Eurosport 1 HD">
+    <title>DIRECTO Final T26/27 · Shoot Out de snooker</title>
+    <sub-title>2026 | TP | ★6.0/10</sub-title>
+    <desc>(Deportes,Snooker) El Blackpool Tower Circus acoge el Shoot Out de snooker del 9 al 12 de diciembre. Este torneo cuenta con un formato mucho más ágil, con partidos a un solo 'frame' y reloj de tiro de 15 segundos. Alfie Burden defiende el título.
+· País: Reino Unido</desc>
+    <category>Deportes, Snooker</category>
+		<rating system="ES">
+			<value>TP</value>
+		</rating>
+		<star-rating system="ES">
+			<value>6.0/10</value>
+		</star-rating>
+	</programme>
+	<programme start="20261213000000 +0100" stop="20261213013000 +0100" channel="Eurosport 1 HD">
+    <title>Trampolín largo - Día 1 T26/27 · Copa del mundo de saltos de esquí M - Titisee-Neustadt</title>
+    <sub-title>2026 | TP | ★6.0/10</sub-title>
+    <desc>(Deportes,Saltos de esquí) Cita nocturna en la Copa del mundo de saltos de esquí.
+· País: Alemania</desc>
+    <category>Deportes, Saltos de esquí</category>
+		<rating system="ES">
+			<value>TP</value>
+		</rating>
+		<star-rating system="ES">
+			<value>6.0/10</value>
+		</star-rating>
+	</programme>
+	<programme start="20261213013000 +0100" stop="20261213033000 +0100" channel="Eurosport 1 HD">
+    <title>Final T26/27 · Shoot Out de snooker</title>
+    <sub-title>2026 | TP | ★6.0/10</sub-title>
+    <desc>(Deportes,Snooker) El Blackpool Tower Circus acoge el Shoot Out de snooker del 9 al 12 de diciembre. Este torneo cuenta con un formato mucho más ágil, con partidos a un solo 'frame' y reloj de tiro de 15 segundos. Alfie Burden defiende el título.
+· País: Reino Unido</desc>
+    <category>Deportes, Snooker</category>
+		<rating system="ES">
+			<value>TP</value>
+		</rating>
+		<star-rating system="ES">
+			<value>6.0/10</value>
+		</star-rating>
+	</programme>
+	<programme start="20261213033000 +0100" stop="20261213040000 +0100" channel="Eurosport 1 HD">
+    <title>Final del Grand Prix ISU T2026 · Programa corto F</title>
+    <sub-title>2026 | TP | ★6.0/10</sub-title>
+    <desc>(Deportes,Patinaje artístico) La Final del Grand Prix reúne a la flor y nata de este deporte en China.
+· País: China</desc>
+    <category>Deportes, Patinaje artístico</category>
+		<rating system="ES">
+			<value>TP</value>
+		</rating>
+		<star-rating system="ES">
+			<value>6.0/10</value>
+		</star-rating>
+	</programme>
+	<programme start="20261213040000 +0100" stop="20261213044500 +0100" channel="Eurosport 1 HD">
+    <title>Programa libre M T2026 · Final del Grand Prix ISU</title>
+    <sub-title>2026 | TP | ★6.0/10</sub-title>
+    <desc>(Deportes,Patinaje artístico) La Final del Grand Prix reúne a la flor y nata de este deporte en China.
+· País: China</desc>
+    <category>Deportes, Patinaje artístico</category>
+		<rating system="ES">
+			<value>TP</value>
+		</rating>
+		<star-rating system="ES">
+			<value>6.0/10</value>
+		</star-rating>
+	</programme>
+	<programme start="20261213044500 +0100" stop="20261213053000 +0100" channel="Eurosport 1 HD">
+    <title>Final del Grand Prix ISU T2026 · Programa libre F</title>
+    <sub-title>2026 | TP | ★6.0/10</sub-title>
+    <desc>(Deportes,Patinaje artístico) La Final del Grand Prix reúne a la flor y nata de este deporte en China.
+· País: China</desc>
+    <category>Deportes, Patinaje artístico</category>
+		<rating system="ES">
+			<value>TP</value>
+		</rating>
+		<star-rating system="ES">
+			<value>6.0/10</value>
+		</star-rating>
+	</programme>
+	<programme start="20261213053000 +0100" stop="20261213070000 +0100" channel="Eurosport 1 HD">
+    <title>Final T26/27 · Shoot Out de snooker</title>
+    <sub-title>2026 | TP | ★6.0/10</sub-title>
+    <desc>(Deportes,Snooker) El Blackpool Tower Circus acoge el Shoot Out de snooker del 9 al 12 de diciembre. Este torneo cuenta con un formato mucho más ágil, con partidos a un solo 'frame' y reloj de tiro de 15 segundos. Alfie Burden defiende el título.
+· País: Reino Unido</desc>
+    <category>Deportes, Snooker</category>
+		<rating system="ES">
+			<value>TP</value>
+		</rating>
+		<star-rating system="ES">
+			<value>6.0/10</value>
+		</star-rating>
+	</programme>
+	<programme start="20261213000000 +0100" stop="20261213010000 +0100" channel="Eurosport 2">
+    <title>El club de la UFC T2026 · 12/12/2026</title>
+    <sub-title>2026 | TP</sub-title>
+    <desc>(Deportes,Programa deportes) Un repaso a toda la actualidad del Ultimate Fighting Championship. El auge de las artes marciales mixtas viene de la mano del UFC, un campeonato que aglutina a la mayoría de las estrellas de este deporte.
+· País: España</desc>
+    <category>Deportes, Programa deportes</category>
+		<rating system="ES">
+			<value>TP</value>
+		</rating>
+	</programme>
+	<programme start="20261213010000 +0100" stop="20261213063000 +0100" channel="Eurosport 2">
+    <title>DIRECTO Main Card T2026 · UFC 335: Oliveira vs. Lopes</title>
+    <sub-title>2026 | TP | ★10.0/10</sub-title>
+    <desc>(Deportes,Artes marciales mixtas) El auge de las artes marciales mixtas viene de la mano del Ultimate Fighting Championship.</desc>
+    <category>Deportes, Artes marciales mixtas</category>
+		<rating system="ES">
+			<value>TP</value>
+		</rating>
+		<star-rating system="ES">
+			<value>10.0/10</value>
+		</star-rating>
+	</programme>
+	<programme start="20261213140000 +0100" stop="20261213180000 +0100" channel="Teledeporte">
+    <title>Teledeporte</title>
+    <sub-title>2026 | TP | ★6.0/10</sub-title>
+    <desc>(Entretenimiento) Teledeporte.</desc>
+    <category>Entretenimiento</category>
+		<rating system="ES">
+			<value>TP</value>
+		</rating>
+		<star-rating system="ES">
+			<value>6.0/10</value>
+		</star-rating>
+	</programme>
+	<programme start="20261213180000 +0100" stop="20261213220000 +0100" channel="Teledeporte">
+    <title>Teledeporte</title>
+    <sub-title>2026 | TP | ★6.0/10</sub-title>
+    <desc>(Entretenimiento) Teledeporte.</desc>
+    <category>Entretenimiento</category>
+		<rating system="ES">
+			<value>TP</value>
+		</rating>
+		<star-rating system="ES">
+			<value>6.0/10</value>
+		</star-rating>
+	</programme>
+	<programme start="20261217205500 +0100" stop="20261217231000 +0100" channel="M+ Liga de Campeones 4">
+    <title>DIRECTO Jornada 6: Atalanta - Mjällby T26/27 · UEFA Conference League</title>
+    <sub-title>2026 | TP</sub-title>
+    <desc>(Deportes,Fútbol) Poco a poco, la Conference League se va consolidando como una competición a seguir. El tercer torneo de la UEFA aglutina a 36 equipos en su fase liga, al igual que el resto de competiciones UEFA. El Chelsea es el actual campeón.</desc>
+    <category>Deportes, Fútbol</category>
+		<rating system="ES">
+			<value>TP</value>
+		</rating>
+	</programme>
+	<programme start="20261217182500 +0100" stop="20261217203500 +0100" channel="M+ Vamos 2">
+    <title>DIRECTO Jornada 16: Al Hilal - Abha T26/27 · Liga Saudí</title>
+    <sub-title>2026 | TP | ★6.0/10</sub-title>
+    <desc>(Deportes,Fútbol) La Liga Profesional Saudí 2026-27 es la 51.ª edición del Campeonato de Fútbol de Arabia Saudí, la máxima división del fútbol saudí desde su fundación en 1976. El actual campeón es Al-Nassr.
+· País: Arabia Saudí</desc>
+    <category>Deportes, Fútbol</category>
+		<rating system="ES">
+			<value>TP</value>
+		</rating>
+		<star-rating system="ES">
+			<value>6.0/10</value>
+		</star-rating>
+	</programme>
+	<programme start="20261217203500 +0100" stop="20261217205500 +0100" channel="M+ Vamos 2">
+    <title>VAMOS</title>
+    <desc>Programa por determinar...</desc>
+	</programme>
+	<programme start="20261217205500 +0100" stop="20261217230000 +0100" channel="M+ Vamos 2">
+    <title>DIRECTO Jornada 6: Ajax - Getafe T26/27 · UEFA Conference League</title>
+    <sub-title>2026 | TP | ★6.4/10</sub-title>
+    <desc>(Deportes,Fútbol) Poco a poco, la Conference League se va consolidando como una competición a seguir. El tercer torneo de la UEFA aglutina a 36 equipos en su fase liga, al igual que el resto de competiciones UEFA. El Chelsea es el actual campeón.
+· País: Países Bajos</desc>
+    <category>Deportes, Fútbol</category>
+		<rating system="ES">
+			<value>TP</value>
+		</rating>
+		<star-rating system="ES">
+			<value>6.4/10</value>
+		</star-rating>
+	</programme>
+	<programme start="20261217230000 +0100" stop="20261218003000 +0100" channel="M+ Vamos 2">
+    <title>DIRECTO 17/12/2026 T26/27 · Noche de Europa League</title>
+    <sub-title>2026 | TP</sub-title>
+    <desc>(Deportes,Programa deportes) Revive los partidos de la UEFA Europa League, los goles de la jornada y todo tipo de informaciones relacionadas con esta competición.
+· País: España</desc>
+    <category>Deportes, Programa deportes</category>
+		<rating system="ES">
+			<value>TP</value>
+		</rating>
+	</programme>
+	<programme start="20261217190000 +0100" stop="20261217210000 +0100" channel="LaLiga TV BAR 3">
+    <title>Próximo partido: Ajax vs Getafe CF</title>
+    <sub-title>2026 | TP</sub-title>
+    <desc>(Programas Sobre Deportes) Próximo partido: Ajax vs Getafe CF.</desc>
+    <category>Programas Sobre Deportes</category>
+		<rating system="ES">
+			<value>TP</value>
+		</rating>
+	</programme>
+	<programme start="20261217210000 +0100" stop="20261217230000 +0100" channel="LaLiga TV BAR 3">
+    <title>Conference League T2627 · Ajax - Getafe</title>
+    <sub-title>2026 | TP</sub-title>
+    <desc>(Deportes) Poco a poco, la Conference League se va consolidando como una competición a seguir. El tercer torneo de la UEFA aglutina a 36 equipos en su fase liga, al igual que el resto de competiciones UEFA. El Chelsea es el actual campeón.
+· País: Países Bajos</desc>
+    <category>Deportes</category>
+		<rating system="ES">
+			<value>TP</value>
+		</rating>
+	</programme>
+	<programme start="20261213010000 +0100" stop="20261213012600 +0100" channel="DE | DAZN">
+    <title>Eishockey: NHL · Ottawa Senators – Edmonton Oilers</title>
+    <sub-title>live</sub-title>
+    <desc>(Eishockey) Infos und Crew Genre Eishockey Land USA Länge 240/240 Min.
+· País: Estados Unidos</desc>
+    <category>Eishockey</category>
+		<rating>
+			<value>live</value>
+		</rating>
+	</programme>
+	<programme start="20261213012600 +0100" stop="20261213013000 +0100" channel="DE | DAZN">
+    <title>Volleyball: NLA der Damen · DAZN ONLY – Regional Final #2</title>
+    <sub-title>2026 | live</sub-title>
+    <desc>(Volleyball) Infos und Crew Genre Volleyball Originaltitel Volleyball – NLA Women, Volleyball NLA Frauen Land CH Jahr 2026 Länge 180/180 Min.
+· País: Suiza</desc>
+    <category>Volleyball</category>
+		<rating>
+			<value>live</value>
+		</rating>
+	</programme>
+	<programme start="20261213013000 +0100" stop="20261213015500 +0100" channel="DE | DAZN">
+    <title>Eishockey: NHL · Dallas Stars – St. Louis Blues</title>
+    <sub-title>live</sub-title>
+    <desc>(Eishockey) Infos und Crew Genre Eishockey Land USA Länge 240/240 Min.
+· País: Estados Unidos</desc>
+    <category>Eishockey</category>
+		<rating>
+			<value>live</value>
+		</rating>
+	</programme>
+	<programme start="20261213015500 +0100" stop="20261213015700 +0100" channel="DE | DAZN">
+    <title>American Football: NCAA College Football · TBC – TBC (ESPN) FCS Quarterfinal #3</title>
+    <sub-title>live</sub-title>
+    <desc>(American Football) Infos und Crew Genre American Football Länge 240/240 Min.</desc>
+    <category>American Football</category>
+		<rating>
+			<value>live</value>
+		</rating>
+	</programme>
+	<programme start="20261213015700 +0100" stop="20261213022700 +0100" channel="DE | DAZN">
+    <title>Basketball: NCAA Division · UConn – Kansas (Big East)</title>
+    <sub-title>2026 | live</sub-title>
+    <desc>(Basketball) Infos und Crew Genre Basketball Land USA Jahr 2026/2027 Länge 180/180 Min.
+· País: Estados Unidos</desc>
+    <category>Basketball</category>
+		<rating>
+			<value>live</value>
+		</rating>
+	</programme>
+	<programme start="20261213022700 +0100" stop="20261213023000 +0100" channel="DE | DAZN">
+    <title>Basketball: NBA · Miami Heat – New York Knicks</title>
+    <sub-title>2026 | live</sub-title>
+    <desc>(Basketball) Die NBA (National Basketball Association) ist die höchste professionelle Basketballliga in Nordamerika und gilt als die beste der Welt. Sie wurde 1946 gegründet (damals als BAA – Basketball Association of America) und trägt seit 1949 nach der Fusion mit der NBL (National Basketball League) ihren heutigen Namen. Die Liga besteht aus 30 Teams, die in zwei Conferences unterteilt sind; die Eastern Conference und die Western Conference. Eine Saison besteht aus einer Regular Season (82 Spiele pro Team), den Playoffs, die Mitte April starten, und den NBA Finals, in denen im Juni der Meister gekürt wird.
+· País: Estados Unidos</desc>
+    <category>Basketball</category>
+		<rating>
+			<value>live</value>
+		</rating>
+	</programme>
+	<programme start="20261213023000 +0100" stop="20261213025000 +0100" channel="DE | DAZN">
+    <title>Eishockey: NHL · Colorado Avalanche – Washington Capitals</title>
+    <sub-title>live</sub-title>
+    <desc>(Eishockey) Infos und Crew Genre Eishockey Land USA Länge 240/240 Min.
+· País: Estados Unidos</desc>
+    <category>Eishockey</category>
+		<rating>
+			<value>live</value>
+		</rating>
+	</programme>
+	<programme start="20261213025000 +0100" stop="20261213025700 +0100" channel="DE | DAZN">
+    <title>MMA: UFC · UFC 335: Oliveira – Lopes</title>
+    <sub-title>2026 | live</sub-title>
+    <desc>(Kampfsport) Infos und Crew Genre Kampfsport Jahr 2026 Länge 360/360 Min.</desc>
+    <category>Kampfsport</category>
+		<rating>
+			<value>live</value>
+		</rating>
+	</programme>
+	<programme start="20261213025700 +0100" stop="20261213033000 +0100" channel="DE | DAZN">
+    <title>Boxen · Erislandy Lara – Tim Tzyu</title>
+    <sub-title>2026 | live</sub-title>
+    <desc>(Boxen) Infos und Crew Genre Jahr 2026 Länge 180/180 Min.</desc>
+    <category>Boxen</category>
+		<rating>
+			<value>live</value>
+		</rating>
+	</programme>
+	<programme start="20261213033000 +0100" stop="20261213035700 +0100" channel="DE | DAZN">
+    <title>Eishockey: NHL · Los Angeles Kings – Vancouver Canucks</title>
+    <sub-title>live</sub-title>
+    <desc>(Eishockey) Infos und Crew Genre Eishockey Land USA Länge 240/240 Min.
+· País: Estados Unidos</desc>
+    <category>Eishockey</category>
+		<rating>
+			<value>live</value>
+		</rating>
+	</programme>
+	<programme start="20261213035700 +0100" stop="20261213040000 +0100" channel="DE | DAZN">
+    <title>Basketball: NCAA Division · Creighton – Gonzaga (Big East)</title>
+    <sub-title>2026 | live</sub-title>
+    <desc>(Basketball) Infos und Crew Genre Basketball Land USA Jahr 2026/2027 Länge 180/180 Min.
+· País: Estados Unidos</desc>
+    <category>Basketball</category>
+		<rating>
+			<value>live</value>
+		</rating>
+	</programme>
+	<programme start="20261213040000 +0100" stop="20261213081500 +0100" channel="DE | DAZN">
+    <title>Eishockey: NHL · Los Angeles Kings – Vancouver Canucks</title>
+    <sub-title>live</sub-title>
+    <desc>(Eishockey) Infos und Crew Genre Eishockey Land USA Länge 240/240 Min.
+· País: Estados Unidos</desc>
+    <category>Eishockey</category>
+		<rating>
+			<value>live</value>
+		</rating>
+	</programme>
+</tv>

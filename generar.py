@@ -3,6 +3,10 @@
 
 Solo biblioteca estándar. Respeta robots.txt (comprueba cada URL), espacia las
 peticiones, se identifica con un User-Agent claro y cachea en disco.
+
+Después cruza cada evento con la EPG de canales de España (`epg.py`) para dar el
+canal exacto (`canalesExactos`) y los canales que la fuente nombró pero a esa hora
+emiten otra cosa (`canalesDescartados`).
 """
 from __future__ import annotations
 
@@ -16,6 +20,8 @@ import urllib.request
 import urllib.robotparser
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
+
+import epg
 
 BASE = "https://www.futbolenlatv.es"
 USER_AGENT = "tamix-guia-deportes/0.1 (uso personal sin animo de lucro; generador estatico diario)"
@@ -189,6 +195,10 @@ def unir(previo: list[dict], nuevo: list[dict], ahora: datetime, retener_h: int 
         viejo = por.get(clave(p))
         if viejo and not p["canales"] and viejo["canales"]:
             p = {**p, "canales": viejo["canales"]}
+        if viejo:  # el canal exacto ya hallado se conserva si la EPG deja de cubrir el día
+            for k in ("canalesExactos", "canalesDescartados"):
+                if k in viejo and k not in p:
+                    p = {**p, k: viejo[k]}
         por[clave(p)] = p
     corte = (ahora - timedelta(hours=retener_h)).strftime("%Y-%m-%dT%H:%M:%SZ")
     return sorted((p for p in por.values() if p["inicio"] >= corte),
@@ -216,8 +226,27 @@ def generar(destino: Path = AQUI / "guia.json", fuentes=FUENTES) -> dict:
         raise SystemExit("ninguna fuente respondió: no se toca guia.json")
     doc = {"version": VERSION, "generadoEn": marca, "fuente": "futbolenlatv.es",
            "partidos": unir(previo, nuevo, ahora)}
+    canales_exactos(doc, cli.cache)
     destino.write_text(json.dumps(doc, ensure_ascii=False, indent=1) + "\n", "utf-8")
     return doc
+
+
+def canales_exactos(doc: dict, cache: Path) -> None:
+    """Cruce con la EPG. Si falla, la guía sale igual (con los exactos ya conocidos)."""
+    try:
+        datos = epg.descargar(cache)
+        if not datos:
+            return
+        t0 = time.time()
+        guia = epg.cargar(datos)
+        est = epg.aplicar(doc["partidos"], guia)
+        partidos = doc.pop("partidos")  # el bloque de partidos sigue yendo al final
+        doc["fuenteCanalesExactos"] = {"nombre": epg.NOMBRE_FUENTE, "url": epg.URL,
+                                       "generadaEn": guia.generada}
+        doc["partidos"] = partidos
+        print(f"EPG ({time.time() - t0:.1f} s): " + json.dumps(est), file=sys.stderr)
+    except Exception as e:  # noqa: BLE001 — la EPG es un extra, nunca tumba la guía
+        print(f"EPG: cruce omitido ({e!r})", file=sys.stderr)
 
 
 if __name__ == "__main__":

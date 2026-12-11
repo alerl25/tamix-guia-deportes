@@ -1,8 +1,14 @@
-"""Cruce partido <-> guía: alias de equipos y tolerancia de hora."""
+"""Cruce partido <-> guía: alias de equipos y tolerancia de hora.
+
+También sirve al cruce con la EPG (`epg.py`): `nombra(titulo, nombre)` dice si
+el título de un programa nombra a un equipo o deportista, con tolerancia de
+acentos, prefijos (FC, CD...), iniciales («C. Oliveira») y alias por idioma.
+"""
 from __future__ import annotations
 
 import re
 import unicodedata
+from functools import lru_cache
 from datetime import datetime, timedelta
 
 ALIAS = {  # forma normalizada -> forma canónica (ampliable)
@@ -14,15 +20,38 @@ ALIAS = {  # forma normalizada -> forma canónica (ampliable)
     "manchester city": "man city", "manchester united": "man united",
     "paris saint germain": "psg", "bayern munich": "bayern",
     "bayern de munich": "bayern", "internazionale": "inter", "inter de milan": "inter",
+    # nombres en otros idiomas que usan las EPG (TV3 en catalán, Movistar en castellano)
+    "real zaragoza": "zaragoza", "saragossa": "zaragoza",
+    "gent": "gante", "kaa gent": "gante",
+    "crvena zvezda": "estrella roja", "fk crvena zvezda": "estrella roja",
+    "kobenhavn": "copenhague", "fc kobenhavn": "copenhague", "copenhagen": "copenhague",
+    "as monaco": "monaco", "deportivo la coruna": "deportivo", "rc deportivo": "deportivo",
+    "tottenham hotspur": "tottenham", "brighton hove albion": "brighton",
+    "wolverhampton wanderers": "wolverhampton", "wolves": "wolverhampton",
+    "newcastle united": "newcastle", "west ham united": "west ham",
 }
 _PREF = re.compile(r"^(?:fc|cf|cd|ud|sd|rc|rcd|club|ca|ad|sc)\s+|\s+(?:fc|cf|cd|ud|sd)$")
+# letras que NFD no descompone
+_TRANSLIT = str.maketrans({"ø": "o", "Ø": "o", "æ": "ae", "Æ": "ae", "ß": "ss", "ł": "l",
+                           "Ł": "l", "đ": "d", "Đ": "d", "ı": "i", "œ": "oe"})
+# palabras que no identifican a un equipo por sí solas
+_GENERICAS = set("""real club city united sporting deportivo athletic atletico racing union
+futbol football balompie sociedad de del la las los el sad cf fc ud cd sd ce ac afc sc fk sk
+as rc rcd ca ad cp sv vfb vfl tsg bsc fsv ssc us asd calcio town county rovers wanderers
+albion manchester madrid milan inter basket baloncesto bc cb movistar femenino femenina
+women ladies b ii sub reserves""".split())
+
+
+@lru_cache(maxsize=65536)
+def _base(texto: str) -> str:
+    s = unicodedata.normalize("NFD", (texto or "").translate(_TRANSLIT))
+    s = "".join(c for c in s if unicodedata.category(c) != "Mn").lower()
+    s = re.sub(r"[^a-z0-9 ]", " ", s)
+    return re.sub(r"\s+", " ", s).strip()
 
 
 def normalizar(nombre: str) -> str:
-    s = unicodedata.normalize("NFD", nombre or "")
-    s = "".join(c for c in s if unicodedata.category(c) != "Mn").lower()
-    s = re.sub(r"[^a-z0-9 ]", " ", s)
-    s = re.sub(r"\s+", " ", s).strip()
+    s = _base(nombre)
     s = ALIAS.get(s, s)
     return ALIAS.get(_PREF.sub("", s), _PREF.sub("", s))
 
@@ -30,6 +59,26 @@ def normalizar(nombre: str) -> str:
 def mismo_equipo(a: str, b: str) -> bool:
     x, y = normalizar(a), normalizar(b)
     return bool(x and y and (x == y or (len(x) > 4 and len(y) > 4 and (x in y or y in x))))
+
+
+@lru_cache(maxsize=8192)
+def variantes(nombre: str) -> frozenset[str]:
+    """Formas con que una EPG puede escribir un equipo o deportista."""
+    s = re.sub(r"^(?:[a-z] )+", "", _base(nombre))  # «c oliveira» -> «oliveira»
+    s = re.sub(r"\s+(?:femenino|femenina|feminas|fem|women|ladies|w)$", "", s)  # la EPG dice «Liga F»
+    if not s:
+        return frozenset()
+    sin = _PREF.sub("", s)
+    canon = ALIAS.get(sin, ALIAS.get(s, sin))
+    v = {s, sin, canon} | {k for k, c in ALIAS.items() if c == canon}
+    v |= {t for t in s.split() if len(t) >= 4 and t not in _GENERICAS and not t.isdigit()}
+    return frozenset(x for x in v if x and (x == canon or x not in _GENERICAS))
+
+
+def nombra(titulo: str, nombre: str) -> bool:
+    """¿El título (cualquier texto) nombra a este equipo/deportista como palabra entera?"""
+    t = f" {_base(titulo)} "
+    return any(f" {v} " in t for v in variantes(nombre))
 
 
 def buscar(partidos: list[dict], local: str, visitante: str, inicio_utc: datetime,
