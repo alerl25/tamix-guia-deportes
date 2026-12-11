@@ -23,6 +23,8 @@ Pruebas: `python -m unittest discover -s tests`. Generar: `python generar.py` (t
 
 ### Campos de canal exacto (opcionales, desde dic-2026; `version` sigue en 1)
 
+Ejemplo (la lista `canales` está adaptada: la fuente real da solo «HBO MAX»):
+
 ```json
 {"local":"C. Oliveira","visitante":"D. Lopes","inicio":"2026-12-13T02:00:00Z",
  "canales":["HBO MAX","Eurosport 1"],"canalesExactos":["Eurosport 2"],"canalesDescartados":["Eurosport 1"]}

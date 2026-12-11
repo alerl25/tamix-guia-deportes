@@ -29,6 +29,11 @@ ALIAS = {  # forma normalizada -> forma canónica (ampliable)
     "tottenham hotspur": "tottenham", "brighton hove albion": "brighton",
     "wolverhampton wanderers": "wolverhampton", "wolves": "wolverhampton",
     "newcastle united": "newcastle", "west ham united": "west ham",
+    "manchester utd": "man united", "man utd": "man united",
+    "racing santander": "racing", "real racing club": "racing", "racing de santander": "racing",
+    "sporting gijon": "real sporting", "sporting de gijon": "real sporting",
+    "real sporting de gijon": "real sporting",
+    "al nassr": "al nasr", "al nasser": "al nasr", "al nassr fc": "al nasr",
 }
 _PREF = re.compile(r"^(?:fc|cf|cd|ud|sd|rc|rcd|club|ca|ad|sc)\s+|\s+(?:fc|cf|cd|ud|sd)$")
 # letras que NFD no descompone
@@ -70,7 +75,9 @@ def variantes(nombre: str) -> frozenset[str]:
         return frozenset()
     sin = _PREF.sub("", s)
     canon = ALIAS.get(sin, ALIAS.get(s, sin))
-    v = {s, sin, canon} | {k for k, c in ALIAS.items() if c == canon}
+    # «Real Madrid Baloncesto», «Valencia Basket»: la EPG a menudo omite la sección
+    seccion = re.sub(r"\s+(?:baloncesto|basket|basquet|bc|cb|bm|balonmano|handbol)$", "", sin)
+    v = {s, sin, canon, seccion} | {k for k, c in ALIAS.items() if c == canon}
     v |= {t for t in s.split() if len(t) >= 4 and t not in _GENERICAS and not t.isdigit()}
     return frozenset(x for x in v if x and (x == canon or x not in _GENERICAS))
 
@@ -78,7 +85,13 @@ def variantes(nombre: str) -> frozenset[str]:
 def nombra(titulo: str, nombre: str) -> bool:
     """¿El título (cualquier texto) nombra a este equipo/deportista como palabra entera?"""
     t = f" {_base(titulo)} "
-    return any(f" {v} " in t for v in variantes(nombre))
+    for v in variantes(nombre):
+        if f" {v} " in t:
+            return True
+        # palabra suelta larga: tolera la terminación en castellano (Augsburg/Augsburgo)
+        if " " not in v and len(v) >= 6 and re.search(rf" {re.escape(v)}[a-z]{{1,2}} ", t):
+            return True
+    return False
 
 
 def buscar(partidos: list[dict], local: str, visitante: str, inicio_utc: datetime,

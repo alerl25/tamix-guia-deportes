@@ -43,6 +43,7 @@ class Carga(Base):
         self.assertIn("M+ Liga de Campeones 4", GUIA.por_canal)
         self.assertNotIn("Eurosport 1 HD", GUIA.por_canal)      # nombre visible, no el id
         self.assertFalse([c for c in GUIA.por_canal if "DAZN" in c and "|" in c])  # DAZN Alemania fuera
+        self.assertNotIn("DAZN LALIGA EA SPORTS", GUIA.por_canal)
 
     def test_desfase_horario(self):
         self.assertEqual(epg._fecha("20261213010000 +0100"), datetime(2026, 12, 13, 0, tzinfo=timezone.utc))
@@ -79,6 +80,16 @@ class CanalExacto(Base):
         self.assertIn("LaLiga TV BAR 3", r["canalesExactos"])   # sin DIRECTO pero a su hora
         self.assertEqual(r["canalesDescartados"], [])
 
+    def test_ufc_aunque_la_fuente_de_la_hora_mas_tarde(self):
+        # SINTÉTICO: la misma velada con el inicio 1 h más tarde; el bloque en directo de
+        # Eurosport 2 (00:00-05:30 UTC) sigue cubriéndolo
+        p = {**EVENTOS[("C. Oliveira", "D. Lopes")], "inicio": "2026-12-13T03:00:00Z"}
+        self.assertEqual(cruzar(p)["canalesExactos"], ["Eurosport 2"])
+
+    def test_laliga_de_movistar_sin_canal_de_la_app_dazn(self):
+        # «DAZN LALIGA EA SPORTS» lista también este partido de Movistar: no es canal de España
+        self.assertEqual(cruzar(EVENTOS[("Elche", "Sevilla FC")])["canalesExactos"], ["M+ LaLiga"])
+
     def test_dazn_premier(self):
         self.assertEqual(cruzar(EVENTOS[("Arsenal", "Bournemouth")])["canalesExactos"], ["DAZN 1"])
 
@@ -91,6 +102,20 @@ class CanalExacto(Base):
         fem = {**p, "competicion": "Liga F", "local": "Real Sociedad Femenino",
                "visitante": "At. Madrid Femenino"}
         self.assertEqual(cruzar(fem)["canalesExactos"], ["DAZN 1"])
+
+    def test_lf_endesa_es_femenino(self):
+        # SINTÉTICO (nombres): M+ Baloncesto emite «Meins Avenida - Azul Marino Mallorca · LF Endesa»
+        p = {"deporte": "baloncesto", "competicion": "Liga Endesa", "local": "Avenida",
+             "visitante": "Azul Marino Mallorca", "inicio": "2026-12-13T11:00:00Z",
+             "horaConfirmada": True, "canales": []}
+        self.assertEqual(cruzar(p)["canalesExactos"], [])
+        fem = {**p, "competicion": "Liga Femenina Endesa"}
+        self.assertEqual(cruzar(fem)["canalesExactos"], ["M+ Baloncesto"])
+
+    def test_otro_deporte_mismos_nombres_no_vale(self):
+        # SINTÉTICO: un partido de baloncesto con los nombres del Zamora-Betis de fútbol
+        p = {**EVENTOS[("Zamora", "Real Betis")], "deporte": "baloncesto"}
+        self.assertEqual(cruzar(p)["canalesExactos"], [])
 
     def test_sin_hora_o_fuera_de_horizonte_no_dice_nada(self):
         p = EVENTOS[("C. Oliveira", "D. Lopes")]
@@ -131,7 +156,7 @@ class Aplicar(Base):
     def test_campos_nuevos_tras_canales_y_compatibles(self):
         ps = [dict(p) for p in EVENTOS.values()]
         est = epg.aplicar(ps, GUIA)
-        self.assertEqual(est["conExacto"], 7)
+        self.assertEqual(est["conExacto"], 8)
         ufc = next(p for p in ps if p["local"] == "C. Oliveira")
         claves = list(ufc)
         self.assertEqual(claves[claves.index("canales") + 1], "canalesExactos")
@@ -157,6 +182,10 @@ class Nombres(unittest.TestCase):
         self.assertTrue(n("Jornada 15: Manchester City - Chelsea", "Manchester City"))
         self.assertFalse(n("Jornada 15: Manchester City - Chelsea", "Manchester United"))
         self.assertFalse(n("Jornada 14: Real Sociedad - Eibar", "Real Madrid"))
+        self.assertTrue(n("DIRECTO Jornada 13: Borussia Dortmund- Augsburgo", "Augsburg"))
+        self.assertTrue(n("Jornada 15: Crystal Palace - Manchester United", "Manchester Utd."))
+        self.assertTrue(n("Jornada 16: Betis - Racing", "Racing Santander"))
+        self.assertTrue(n("Jornada 18: Real Madrid - Valencia Basket", "Real Madrid Baloncesto"))
 
 
 if __name__ == "__main__":

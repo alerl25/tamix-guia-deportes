@@ -34,7 +34,7 @@ URL = "https://raw.githubusercontent.com/davidmuma/EPG_dobleM/master/guiatv_sinc
 NOMBRE_FUENTE = "EPG dobleM (github.com/davidmuma/EPG_dobleM)"
 USER_AGENT = "tamix-guia-deportes/0.2 (uso personal sin animo de lucro; 1 descarga cada 3 h)"
 CACHE_TTL_S = 3 * 3600
-VENTANA = timedelta(hours=2)          # programas en directo que empiezan hasta ±2 h del evento
+VENTANA = timedelta(hours=2)          # se miran los programas que empiezan hasta ±2 h del evento
 HOLGURA_SIN_DIRECTO = timedelta(minutes=30)
 TAPA_PROGRAMA = timedelta(hours=8)    # un programa más largo no se indexa entero
 MIN_PROGRAMAS_HORA = 20                # menos programas en esa hora = la EPG no la cubre
@@ -48,7 +48,10 @@ _ESPANA = re.compile(
     r"Aragón TV$|Telemadrid$|La Otra$|etb[12]$|TVG2?$|À Punt$|IB3|TV Canaria$|CMM TV$|"
     r"TPA[78]|Canal Extremadura$|Navarra TV|Real Madrid TV$|Betis TV$|Top Barça$|"
     r"Primera Federación|FANPLAY TV|Tennis Channel$|MyPadel TV$|NBA TV$|Red Bull TV)", re.I)
-_NO_ESPANA = re.compile(r"^[A-Z]{2} [|·] |\b(?:Cataluña|Canarias|Internacional|Europa|SAT)$", re.I)
+# «DAZN LALIGA EA SPORTS» (bloque de la app DAZN) lista TODOS los partidos de LaLiga,
+# también los de Movistar: no es un canal sintonizable en España, se excluye.
+_NO_ESPANA = re.compile(r"^[A-Z]{2} [|·] |\b(?:Cataluña|Canarias|Internacional|Europa|SAT)$|"
+                        r"^DAZN LALIGA EA SPORTS", re.I)
 
 # Títulos que nombran el partido pero NO son el partido.
 _DERIVADO = re.compile(
@@ -56,7 +59,7 @@ _DERIVADO = re.compile(
     r"breakdown|countdown|rueda de prensa|highlights|repeticion|analisis|la noche de|"
     r"tiempo de juego|carrusel|el dia despues|camino a)\b")
 _GENERICO = re.compile(r"programa por determinar|sin detalles|retransmisi[oó]n deportiva|^\s*$", re.I)
-_FEMENINO = re.compile(r"\b(?:liga f|femenin[oa]|women|womens|wsl|ladies)\b")
+_FEMENINO = re.compile(r"\b(?:liga f|lf endesa|lf|femenin[oa]s?|feminas|women|womens|wsl|ladies)\b")
 _PAREJA = re.compile(r"\w\s*-\s*\w|\bvs?\b|\s@\s")
 
 # Deporte de la guía -> palabras de la categoría XMLTV.
@@ -222,6 +225,8 @@ def _cat_deporte(categoria: str) -> str | None:
     """Deporte de la guía según la categoría XMLTV; '' si es un deporte que no
     está en la guía (snooker, esquí...); None si es genérica o no es deporte."""
     c = _base(categoria)
+    if "futbol sala" in c or "futsal" in c:
+        return ""
     for dep, claves in DEPORTE_CAT.items():
         if any(k in c for k in claves):
             return dep
@@ -238,14 +243,20 @@ def _es_el_evento(p: dict, prog: Programa) -> bool:
         return False
     if _FEMENINO.search(titulo) and not _femenino(p):
         return False  # Liga F con los mismos equipos que el partido masculino
+    dep = _cat_deporte(prog.categoria)
     if p.get("visitante"):
+        if dep is not None and dep != p["deporte"]:
+            return False  # «Real Madrid» de fútbol no es el «Real Madrid Baloncesto»
         return nombra(prog.titulo, p["local"]) and nombra(prog.titulo, p["visitante"])
     # evento único (carrera, etapa, velada): lugar + mismo deporte + directo
-    if not prog.directo or _cat_deporte(prog.categoria) != p["deporte"]:
+    if not prog.directo or dep != p["deporte"]:
         return False
     lugar = re.sub(r"\([^)]*\)", " ", p["local"].split("·")[0])
     if not any(len(t) >= 4 for t in _base(lugar).split()) or not nombra(prog.titulo, lugar):
         return False
+    comp = [x for x in _base(p.get("competicion", "")).split() if len(x) >= 4]
+    if comp and not any(nombra(prog.titulo, x) for x in comp):
+        return False  # «Semifinal 1» solo vale si el título también nombra la competición
     sexo = _base(p["local"])
     if "femenin" in sexo and re.search(r"\b(?:m|masculin[oa])\b", titulo):
         return False
@@ -258,8 +269,8 @@ def _en_hora(prog: Programa, t: datetime) -> bool:
     """El programa cubre el inicio del evento (o arranca poco después)."""
     if not (prog.inicio <= t + timedelta(minutes=30) and prog.fin > t):
         return False
-    if prog.directo:
-        return abs(prog.inicio - t) <= VENTANA
+    if prog.directo:  # un bloque en directo que cubre el inicio vale aunque empiece antes
+        return True
     return abs(prog.inicio - t) <= HOLGURA_SIN_DIRECTO
 
 

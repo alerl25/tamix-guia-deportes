@@ -144,6 +144,28 @@
 		<display-name>Teledeporte 1080</display-name>
 		<icon src="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/Teledeporte.png" />
 	</channel>
+	<channel id="DAZN LALIGA EA SPORTS">
+		<display-name>DAZN LALIGA EA SPORTS</display-name>
+		<display-name>DAZN LALIGA EA SPORTS.TV</display-name>
+		<display-name>DAZN LALIGA EA SPORTS SD</display-name>
+		<display-name>DAZN LALIGA EA SPORTS HD</display-name>
+		<display-name>DAZN LALIGA EA SPORTS FHD</display-name>
+		<display-name>DAZN LALIGA EA SPORTS UHD</display-name>
+		<display-name>DAZN LALIGA EA SPORTS 720</display-name>
+		<display-name>DAZN LALIGA EA SPORTS 1080</display-name>
+		<icon src="https://image.discovery.indazn.com/eu/v4/onboarding-images/none/sn_34pl8szyvrbwcmfkuocjm3r6t/fill/center/top/none/100/0/0/png/image/25/g" />
+	</channel>
+	<channel id="M+ Baloncesto">
+		<display-name>M+ Baloncesto</display-name>
+		<display-name>M+ Baloncesto.TV</display-name>
+		<display-name>M+ Baloncesto SD</display-name>
+		<display-name>M+ Baloncesto HD</display-name>
+		<display-name>M+ Baloncesto FHD</display-name>
+		<display-name>M+ Baloncesto UHD</display-name>
+		<display-name>M+ Baloncesto 720</display-name>
+		<display-name>M+ Baloncesto 1080</display-name>
+		<icon src="https://raw.githubusercontent.com/davidmuma/picons_dobleM/master/icon/M%2B%20Baloncesto.png" />
+	</channel>
 	<programme start="20261217191100 +0100" stop="20261217200000 +0100" channel="Movistar Plus HD">
     <title>El Gordo de Villamanín: El día gordo</title>
     <sub-title>2026 | ⑦</sub-title>
@@ -195,6 +217,56 @@
 		<rating system="ES">
 			<value>TP</value>
 		</rating>
+	</programme>
+	<programme start="20261211191500 +0100" stop="20261211200500 +0100" channel="M+ LaLiga HD">
+    <title>Informe Plus+. Iago Aspas. Corazón celeste</title>
+    <sub-title>2022 | TP | ★6.6/10</sub-title>
+    <desc>(Deportes,Programa deportes) La vida del delantero franquicia del Celta, un futbolista que era un aficionado de pequeño y hoy día es el referente del equipo de su vida y de su tierra, Galicia. M+ muestra el lado más humano de un futbolista que ya es una leyenda.
+· País: España</desc>
+    <category>Deportes, Programa deportes</category>
+		<rating system="ES">
+			<value>TP</value>
+		</rating>
+		<star-rating system="ES">
+			<value>6.6/10</value>
+		</star-rating>
+	</programme>
+	<programme start="20261211200500 +0100" stop="20261211203000 +0100" channel="M+ LaLiga HD">
+    <title>Informe Robinson T1 · El Liverpool de Fernando Torres</title>
+    <sub-title>2007 | TP | ★6.2/10</sub-title>
+    <desc>(Deportes,Programa deportes) Vamos a Liverpool para vivir un día con Fernando Torres. Lo reunimos con los futbolistas más emblemáticos del club de Anfield.
+· País: España
+· Presenta: Michael Robinson.</desc>
+    <category>Deportes, Programa deportes</category>
+		<rating system="ES">
+			<value>TP</value>
+		</rating>
+		<star-rating system="ES">
+			<value>6.2/10</value>
+		</star-rating>
+	</programme>
+	<programme start="20261211203000 +0100" stop="20261211205400 +0100" channel="M+ LaLiga HD">
+    <title>DIRECTO Elche CF - Sevilla FC T26/27 · La Casa del Fútbol Previa</title>
+    <sub-title>2026 | TP</sub-title>
+    <desc>(Deportes,Programa deportes) Previa Liga Española. 1ª División.
+· País: España</desc>
+    <category>Deportes, Programa deportes</category>
+		<rating system="ES">
+			<value>TP</value>
+		</rating>
+	</programme>
+	<programme start="20261211205400 +0100" stop="20261211230000 +0100" channel="M+ LaLiga HD">
+    <title>DIRECTO Jornada 16: Elche CF - Sevilla FC T26/27 · LALIGA EA SPORTS</title>
+    <sub-title>2026 | TP | ★6.6/10</sub-title>
+    <desc>(Deportes,Fútbol) Los mejores clubes del país protagonizan LaLiga, el campeonato de la regularidad del fútbol español. El torneo es una carrera de fondo en la que los equipos pelean por sus metas: la salvación, Europa, la Champions o el título.
+· País: España</desc>
+    <category>Deportes, Fútbol</category>
+		<rating system="ES">
+			<value>TP</value>
+		</rating>
+		<star-rating system="ES">
+			<value>6.6/10</value>
+		</star-rating>
 	</programme>
 	<programme start="20261217020000 +0100" stop="20261217040000 +0100" channel="M+ LaLiga HD">
     <title>Dieciseisavos: Zamora - Real Betis T26/27 · Copa del Rey Mapfre</title>
@@ -303,6 +375,28 @@
 		</rating>
 		<star-rating system="ES">
 			<value>6.2/10</value>
+		</star-rating>
+	</programme>
+	<programme start="20261213115500 +0100" stop="20261213135500 +0100" channel="M+ Baloncesto">
+    <title>DIRECTO Jornada 12: Meins Avenida - Azul Marino Mallorca T26/27 · LF Endesa</title>
+    <sub-title>2026 | TP</sub-title>
+    <desc>(Deportes,Baloncesto) Los 16 mejores equipos femeninos de básquet luchan por el título de liga. La competición se divide en una primera fase regular en la que los mejores clasificados acceden a las eliminatorias por el título. El actual campeón es el Valencia Basket.
+· País: España</desc>
+    <category>Deportes, Baloncesto</category>
+		<rating system="ES">
+			<value>TP</value>
+		</rating>
+	</programme>
+	<programme start="20261213135500 +0100" stop="20261213175500 +0100" channel="M+ Baloncesto">
+    <title>M+ Baloncesto</title>
+    <sub-title>TP | ★6.0/10</sub-title>
+    <desc>(Deportes,Baloncesto) M+ Baloncesto.</desc>
+    <category>Deportes, Baloncesto</category>
+		<rating system="ES">
+			<value>TP</value>
+		</rating>
+		<star-rating system="ES">
+			<value>6.0/10</value>
 		</star-rating>
 	</programme>
 	<programme start="20261213100000 +0100" stop="20261213115000 +0100" channel="DAZN 1 HD">
@@ -585,6 +679,14 @@
 		<rating system="ES">
 			<value>TP</value>
 		</rating>
+	</programme>
+	<programme start="20261211200000 +0100" stop="20261211210000 +0100" channel="DAZN LALIGA EA SPORTS">
+    <title>Próximo evento el 11/12 a las 21:00</title>
+    <desc>Espacio reservado hasta el siguiente evento</desc>
+	</programme>
+	<programme start="20261211210000 +0100" stop="20261211230000 +0100" channel="DAZN LALIGA EA SPORTS">
+    <title>Elche CF vs Sevilla FC</title>
+    <desc>LaLiga 26/27</desc>
 	</programme>
 	<programme start="20261213010000 +0100" stop="20261213012600 +0100" channel="DE | DAZN">
     <title>Eishockey: NHL · Ottawa Senators – Edmonton Oilers</title>
