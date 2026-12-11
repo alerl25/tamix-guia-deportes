@@ -34,6 +34,7 @@ Ejemplo (la lista `canales` está adaptada: la fuente real da solo «HBO MAX»):
 - `canalesExactos`: canales de España cuyo programa en la EPG, a la hora del evento, nombra a los **dos** equipos/deportistas (en eventos únicos: el lugar, el mismo deporte y «DIRECTO»), y no es una previa, un resumen, un «Próximo partido» ni una repetición. Nombres tal cual los da la EPG («M+ Liga de Campeones 4», «M+ LaLiga 2», «Eurosport 2», «DAZN 1», «Movistar Plus», «LaLiga TV BAR 3»). Pueden ser varios (simulcast).
 - `canalesDescartados`: nombres **de `canales`** que la EPG, a esa hora, muestra con otra cosa concreta: otro partido en directo del mismo deporte, u otro deporte sin nada de este deporte en las 3 h siguientes. Nunca se descarta un servicio (DAZN, Movistar+, HBO MAX...), un título genérico («UEFA Conference League», «Teledeporte», «Programa por determinar») ni una generalista con telediario o serie (sus EPG llegan tarde a los partidos).
 - Si un campo no aparece: la EPG no cubre el evento (sin hora confirmada, más de ~7 días, o ya pasado) o no encontró nada. **Ausencia no es «no se emite»**.
+- `horaCorregida: true` + `inicioFuente`: la hora de la fuente estaba claramente mal. La EPG da ese mismo día (hora de Madrid), a más de 2 h, un único programa EN DIRECTO que nombra a los dos equipos (puede salir en varios canales a la vez). Entonces `inicio` pasa a la hora de la EPG (es el comienzo de la emisión, unos minutos antes del saque) y `inicioFuente` guarda la original. Si hay dos horas distintas, no se corrige nada. Solo partidos con dos equipos, nunca carreras.
 - Cabecera nueva `fuenteCanalesExactos` (`nombre`, `url`, `generadaEn` de la EPG).
 - Una vez hallado, `canalesExactos` se conserva en pasadas siguientes aunque la EPG ya no cubra ese día.
 
@@ -46,6 +47,7 @@ Ejemplo (la lista `canales` está adaptada: la fuente real da solo «HBO MAX»):
 - Su **widget** (`widgets.futbolenlatv.com`) es gratuito y de uso libre para webs, pero solo muestra hoy y mañana y pide el enlace «by www.futbolenlatv.es» (el widget lo trae en el pie). Se descarta como fuente por la cobertura; sirve de respaldo de hoy/mañana. **Atribución recomendada en la app: «Fuente: futbolenlatv.es».**
 - Cobertura futura real: el fútbol con canal confirmado es denso ~14 días; más allá, solo lo que ya tiene cadena (jornadas de LaLiga/Segunda/Champions asignadas). Otros deportes llegan a meses vista (MotoGP, F1, ciclismo) o a la temporada (NBA, ACB).
 - Horas de `/deporte/*`: hora de Madrid en la página, convertida a UTC con la regla de la UE.
+- Competición: en la portada unas cabeceras llevan enlace y otras solo escudo y texto (Premier, Bundesliga...); se leen las dos. Además, si los mismos equipos juegan ese día en una página `/competicion/*`, manda esa etiqueta (antes 200 partidos salían como «UEFA Youth League»).
 - Los nombres de canal se limpian («DAZN (Ver en directo)» → «DAZN», sin «(M54 O110)»). Se omiten «Sin TV» y «Canal por confirmar».
 - Solo uso personal, sin ánimo de lucro.
 

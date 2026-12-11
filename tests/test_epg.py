@@ -143,7 +143,7 @@ class Descartes(Base):
         p = {"deporte": "futbol", "competicion": "Mundial Sub-17", "local": "España",
              "visitante": "Italia", "inicio": "2026-12-13T16:00:00Z", "horaConfirmada": True,
              "canales": ["Teledeporte", "RTVE Play"]}
-        self.assertEqual(cruzar(p), {"canalesExactos": [], "canalesDescartados": []})
+        self.assertEqual(cruzar(p), {"canalesExactos": [], "canalesDescartados": [], "inicioEpg": None})
 
     def test_servicios_no_son_canales(self):
         for s in ("Movistar+", "Movistar Plus+", "DAZN", "HBO MAX", "Disney+", "RTVE Play"):
@@ -152,11 +152,53 @@ class Descartes(Base):
         self.assertEqual(epg.canal_de_fuente(GUIA, "DAZN 1 Bar"), None)  # no está en el extracto
 
 
+class HoraCorregida(Base):
+    def test_coruna_baskonia_fuente_4h30_tarde(self):
+        # la fuente dice 16:00 UTC; Movistar y DAZN lo dan en directo a las 11:21 UTC
+        ps = [dict(EVENTOS[("Básquet Coruña", "Baskonia")])]
+        est = epg.aplicar(ps, GUIA)
+        p = ps[0]
+        self.assertEqual(est["horaCorregida"], 1)
+        self.assertTrue(p["horaCorregida"])
+        self.assertEqual(p["inicio"], "2026-12-13T11:21:00Z")
+        self.assertEqual(p["inicioFuente"], "2026-12-13T16:00:00Z")
+        self.assertEqual(sorted(p["canalesExactos"]), ["DAZN Baloncesto 2", "M+ Vamos"])
+        # una segunda pasada parte de la hora de la fuente y da lo mismo
+        epg.aplicar(ps, GUIA)
+        self.assertEqual(ps[0]["inicio"], "2026-12-13T11:21:00Z")
+        # y la identidad del partido no cambia (no se duplica al acumular)
+        self.assertEqual(generar.clave(ps[0]), generar.clave(EVENTOS[("Básquet Coruña", "Baskonia")]))
+
+    def test_dos_horas_distintas_no_se_adivina(self):
+        # SINTÉTICO: el mismo partido en directo a dos horas distintas del día
+        prog = ('<programme start="{}" stop="{}" channel="c{}"><title>DIRECTO Coruña - Baskonia</title>'
+                '<category>Deportes, Baloncesto</category></programme>')
+        xml = ('<tv><channel id="c1"><display-name>M+ Vamos</display-name></channel>'
+               '<channel id="c2"><display-name>DAZN 1</display-name></channel>'
+               + prog.format("20261213100000 +0000", "20261213120000 +0000", 1)
+               + prog.format("20261213200000 +0000", "20261213220000 +0000", 2)
+               + '<programme start="20261213120000 +0000" stop="20261213200000 +0000" channel="c1">'
+               '<title>M+ Vamos</title></programme></tv>').encode()  # relleno para que la hora esté cubierta
+        g = epg.cargar(xml)
+        p = {"deporte": "baloncesto", "competicion": "Liga Endesa", "local": "Básquet Coruña",
+             "visitante": "Baskonia", "inicio": "2026-12-13T16:00:00Z", "horaConfirmada": True, "canales": []}
+        r = epg.cruzar(p, g)
+        self.assertEqual((r["canalesExactos"], r["inicioEpg"]), ([], None))
+
+    def test_unir_conserva_la_hora_corregida(self):
+        viejo = {**EVENTOS[("Básquet Coruña", "Baskonia")], "inicio": "2026-12-13T11:21:00Z",
+                 "inicioFuente": "2026-12-13T16:00:00Z", "horaCorregida": True}
+        nuevo = dict(EVENTOS[("Básquet Coruña", "Baskonia")])
+        r = generar.unir([viejo], [nuevo], datetime(2026, 12, 13, 9, tzinfo=timezone.utc))
+        self.assertEqual(len(r), 1)
+        self.assertEqual(r[0]["inicio"], "2026-12-13T11:21:00Z")
+
+
 class Aplicar(Base):
     def test_campos_nuevos_tras_canales_y_compatibles(self):
         ps = [dict(p) for p in EVENTOS.values()]
         est = epg.aplicar(ps, GUIA)
-        self.assertEqual(est["conExacto"], 8)
+        self.assertEqual(est["conExacto"], 9)
         ufc = next(p for p in ps if p["local"] == "C. Oliveira")
         claves = list(ufc)
         self.assertEqual(claves[claves.index("canales") + 1], "canalesExactos")

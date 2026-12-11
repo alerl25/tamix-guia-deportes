@@ -319,12 +319,55 @@ def canal_de_fuente(guia: Guia, nombre: str) -> str | None:
     return guia.claves.get(k)
 
 
+def _ultimo_domingo(anio: int, mes: int) -> datetime:
+    d = datetime(anio, mes, 31, 1, tzinfo=timezone.utc)
+    return d - timedelta(days=(d.weekday() + 1) % 7)
+
+
+def dia_madrid(t: datetime) -> tuple[datetime, datetime]:
+    """[inicio, fin) en UTC del día natural de Madrid que contiene `t`."""
+    verano = _ultimo_domingo(t.year, 3) <= t < _ultimo_domingo(t.year, 10)
+    off = timedelta(hours=2 if verano else 1)
+    ini = (t + off).replace(hour=0, minute=0, second=0, microsecond=0) - off
+    return ini, ini + timedelta(days=1)
+
+
+SIMULCAST = timedelta(minutes=30)  # mismos partidos en varios canales arrancan casi a la vez
+
+
+def _otra_hora(p: dict, guia: Guia, t: datetime) -> tuple[list[str], datetime] | None:
+    """Fuente con la hora mal: programas EN DIRECTO del mismo día de Madrid, fuera de
+    ±2 h, que nombran a los dos equipos. Solo si todos arrancan a la misma hora (un
+    único candidato, aunque se emita en varios canales)."""
+    if not p.get("visitante"):
+        return None  # carreras, etapas: demasiado ambiguo para mover la hora
+    ini, fin = dia_madrid(t)
+    vistos, cands = set(), []
+    h = _hora(ini)
+    while h < fin:
+        for prog in guia.por_hora.get(h, ()):
+            if (id(prog) not in vistos and ini <= prog.inicio < fin and prog.directo
+                    and abs(prog.inicio - t) > VENTANA and _es_el_evento(p, prog)):
+                cands.append(prog)
+            vistos.add(id(prog))
+        h += timedelta(hours=1)
+    if not cands:
+        return None
+    primero = min(c.inicio for c in cands)
+    if any(c.inicio - primero > SIMULCAST for c in cands):
+        return None  # dos horas distintas: no se adivina
+    canales = list(dict.fromkeys(c.canal for c in sorted(cands, key=lambda c: c.inicio)))
+    return canales, primero
+
+
 def cruzar(p: dict, guia: Guia) -> dict | None:
-    """{'canalesExactos': [...], 'canalesDescartados': [...]} o None si la EPG no
-    permite decir nada (sin hora, fuera de horizonte, rival por determinar)."""
+    """{'canalesExactos': [...], 'canalesDescartados': [...], 'inicioEpg': datetime|None}
+    o None si la EPG no permite decir nada (sin hora, fuera de horizonte, rival por
+    determinar). `inicioEpg` solo viene cuando la hora de la fuente está claramente
+    mal (el partido está en la EPG ese mismo día, a más de 2 h)."""
     if not p.get("horaConfirmada", True):
         return None
-    t = datetime.strptime(p["inicio"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
+    t = datetime.strptime(p.get("inicioFuente") or p["inicio"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
     if not guia.cubre(t) or not _sin_tbd(p.get("local")):
         return None
     if p.get("visitante") is not None and not _sin_tbd(p.get("visitante")):
@@ -333,13 +376,22 @@ def cruzar(p: dict, guia: Guia) -> dict | None:
     for prog in sorted(guia.cerca(t), key=lambda x: (not x.directo, abs(x.inicio - t))):
         if prog.canal not in exactos and _en_hora(prog, t) and _es_el_evento(p, prog):
             exactos.append(prog.canal)
+    inicio_epg = None
+    if not exactos:
+        otra = _otra_hora(p, guia, t)
+        if otra:
+            exactos, inicio_epg = otra
+            t = inicio_epg + timedelta(minutes=10)  # los descartes, a la hora buena
     descartados: list[str] = []
     for nombre in p.get("canales", []):
         canal = canal_de_fuente(guia, nombre)
         if canal and canal not in exactos and nombre not in descartados:
             if _otra_cosa(p, guia, canal, t):
                 descartados.append(nombre)
-    return {"canalesExactos": exactos, "canalesDescartados": descartados}
+    return {"canalesExactos": exactos, "canalesDescartados": descartados, "inicioEpg": inicio_epg}
+
+
+_CAMPOS_EPG = ("canalesExactos", "canalesDescartados", "inicioFuente", "horaCorregida")
 
 
 def aplicar(partidos: list[dict], guia: Guia) -> dict:
@@ -351,7 +403,7 @@ def aplicar(partidos: list[dict], guia: Guia) -> dict:
     esos, los que la fuente solo daba con servicios (DAZN, Movistar+...), canales
     que la EPG no tiene, o nada."""
     est = {"cubiertos": 0, "conExacto": 0, "conDescartado": 0, "porDeporte": defaultdict(lambda: [0, 0]),
-           "sinCanalConcreto": 0, "sinCanalConcretoResuelto": 0}
+           "sinCanalConcreto": 0, "sinCanalConcretoResuelto": 0, "horaCorregida": 0}
     for i, p in enumerate(partidos):
         r = cruzar(p, guia)
         if r is None:
@@ -361,9 +413,17 @@ def aplicar(partidos: list[dict], guia: Guia) -> dict:
         d[0] += 1
         sin_concreto = all(canal_de_fuente(guia, c) is None for c in p["canales"])
         est["sinCanalConcreto"] += sin_concreto
-        nuevo = {k: v for k, v in p.items() if k not in ("canalesExactos", "canalesDescartados")}
+        nuevo = {k: v for k, v in p.items() if k not in _CAMPOS_EPG}
+        if p.get("inicioFuente"):
+            nuevo["inicio"] = p["inicioFuente"]  # se parte siempre de la hora de la fuente
         orden: dict = {}
         for k, v in nuevo.items():
+            if k == "inicio" and r["inicioEpg"]:
+                orden["inicio"] = r["inicioEpg"].strftime("%Y-%m-%dT%H:%M:%SZ")
+                orden["inicioFuente"] = v
+                orden["horaCorregida"] = True
+                est["horaCorregida"] += 1
+                continue
             orden[k] = v
             if k == "canales":
                 if r["canalesExactos"]:

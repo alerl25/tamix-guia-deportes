@@ -132,9 +132,11 @@ def parsear(pagina: str, deporte: str, generado: str, ruta: str = "") -> list[di
         if cab:
             dia = datetime(int(cab[3]), int(cab[2]), int(cab[1]))
             continue
-        sec = re.search(r"cabeceraComp[a-z]+ion[\s\S]*?<a[^>]*>([^<]+)</a>", fila)
-        if sec:  # la portada agrupa por competición con una fila de cabecera
-            comp_pagina = _texto(sec[1])
+        if re.search(r'class="cabeceraComp[a-z]+ion', fila):
+            # la portada agrupa por competición con una fila de cabecera; unas llevan
+            # enlace y otras solo el escudo con title y el texto suelto (Premier, Bundesliga...)
+            sec = (re.search(r"<a[^>]*>([^<]+)</a>", fila) or re.search(r'<img[^>]*title="([^"]+)"', fila))
+            comp_pagina = _texto(sec[1]) if sec else _texto(fila)
             continue
         if 'class="canales"' not in fila:
             continue
@@ -184,7 +186,8 @@ def clave(p: dict) -> str:
     """Identidad de un partido; en eventos únicos (carrera, etapa) cuenta la competición."""
     n = lambda s: re.sub(r"[^a-z0-9]", "", (s or "").lower())
     comp = "" if p["visitante"] else n(p["competicion"])
-    return f"{p['deporte']}|{comp}|{n(p['local'])}|{n(p['visitante'])}|{p['inicio'][:13]}"
+    inicio = p.get("inicioFuente") or p["inicio"]  # una hora corregida por la EPG no cambia la identidad
+    return f"{p['deporte']}|{comp}|{n(p['local'])}|{n(p['visitante'])}|{inicio[:13]}"
 
 
 def unir(previo: list[dict], nuevo: list[dict], ahora: datetime, retener_h: int = 12) -> list[dict]:
@@ -199,10 +202,30 @@ def unir(previo: list[dict], nuevo: list[dict], ahora: datetime, retener_h: int 
             for k in ("canalesExactos", "canalesDescartados"):
                 if k in viejo and k not in p:
                     p = {**p, k: viejo[k]}
+            if viejo.get("horaCorregida") and viejo.get("inicioFuente") == p["inicio"]:
+                p = {**p, "inicio": viejo["inicio"], "inicioFuente": viejo["inicioFuente"],
+                     "horaCorregida": True}
         por[clave(p)] = p
     corte = (ahora - timedelta(hours=retener_h)).strftime("%Y-%m-%dT%H:%M:%SZ")
     return sorted((p for p in por.values() if p["inicio"] >= corte),
                   key=lambda p: (p["inicio"], p["deporte"], p["local"]))
+
+
+def corregir_competicion(partidos: list[dict], de_competicion: list[dict]) -> int:
+    """La página de una competición manda sobre la etiqueta de la portada: si los
+    mismos dos equipos juegan ese día en una página de competición, se toma su
+    nombre (la portada llegó a etiquetar 200 partidos como «UEFA Youth League»)."""
+    n = lambda s: re.sub(r"[^a-z0-9]", "", (s or "").lower())
+    idx = {(p["deporte"], n(p["local"]), n(p["visitante"]), p["inicio"][:10]): p["competicion"]
+           for p in de_competicion if p["competicion"]}
+    cambios = 0
+    for p in partidos:  # también eventos únicos (sorteos): si no, quedan duplicados con otra etiqueta
+        dia = (p.get("inicioFuente") or p["inicio"])[:10]
+        comp = idx.get((p["deporte"], n(p["local"]), n(p["visitante"]), dia))
+        if comp and comp != p["competicion"]:
+            p["competicion"] = comp
+            cambios += 1
+    return cambios
 
 
 def generar(destino: Path = AQUI / "guia.json", fuentes=FUENTES) -> dict:
@@ -210,12 +233,15 @@ def generar(destino: Path = AQUI / "guia.json", fuentes=FUENTES) -> dict:
     marca = ahora.strftime("%Y-%m-%dT%H:%M:%SZ")
     cli = Cliente()
     nuevo: list[dict] = []
+    de_competicion: list[dict] = []
     for ruta, deporte in fuentes:
         pag = cli.pagina(ruta)
         if pag:
             n = parsear(pag, deporte, marca, ruta)
             print(f"{ruta}: {len(n)} partidos", file=sys.stderr)
             nuevo += n
+            if ruta.startswith("/competicion/"):
+                de_competicion += n
     previo: list[dict] = []
     if destino.exists():
         try:
@@ -224,6 +250,9 @@ def generar(destino: Path = AQUI / "guia.json", fuentes=FUENTES) -> dict:
             pass
     if not nuevo:
         raise SystemExit("ninguna fuente respondió: no se toca guia.json")
+    corregidas = corregir_competicion(previo + nuevo, de_competicion)
+    if corregidas:
+        print(f"competición corregida en {corregidas} filas", file=sys.stderr)
     doc = {"version": VERSION, "generadoEn": marca, "fuente": "futbolenlatv.es",
            "partidos": unir(previo, nuevo, ahora)}
     canales_exactos(doc, cli.cache)

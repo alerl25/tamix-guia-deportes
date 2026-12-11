@@ -40,6 +40,25 @@ class Parseo(unittest.TestCase):
         self.assertIn("Carrera", p["local"])
 
 
+class Competicion(unittest.TestCase):
+    PORTADA = generar.parsear((AQUI / "fixtures" / "portada_cabeceras.html").read_text("utf-8"),
+                              "futbol", "2026-12-11T00:00:00Z", "/")
+
+    def test_cabecera_sin_enlace(self):
+        # tras «UEFA Youth League» (con enlace) viene «Premier League» solo con escudo y texto:
+        # antes se quedaba pegada la etiqueta anterior
+        ars = next(p for p in self.PORTADA if p["local"] == "Arsenal")
+        self.assertEqual(ars["competicion"], "Premier League")
+        self.assertEqual(self.PORTADA[0]["competicion"], "UEFA Youth League")
+
+    def test_la_pagina_de_competicion_manda(self):
+        portada = [{**PARTIDOS[0], "competicion": "UEFA Youth League"}]
+        n = generar.corregir_competicion(portada, [PARTIDOS[0]])
+        self.assertEqual((n, portada[0]["competicion"]), (1, "La Liga EA Sports"))
+        otro_dia = [{**PARTIDOS[0], "competicion": "X", "inicio": "2026-12-20T18:00:00Z"}]
+        self.assertEqual(generar.corregir_competicion(otro_dia, [PARTIDOS[0]]), 0)
+
+
 class Fechas(unittest.TestCase):
     def test_horario(self):
         self.assertEqual(generar.madrid_a_utc(datetime(2026, 12, 1, 21)).hour, 20)
